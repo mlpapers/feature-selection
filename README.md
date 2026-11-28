@@ -95,6 +95,7 @@
 
 ## Resampling, error control and post-selection inference
 
+- **Benjamini-Hochberg** - Selects the largest set passing rank-scaled p-value thresholds. For independent tests, it controls the expected fraction of false discoveries among discoveries, rather than the probability of making any false rejection. [Benjamini and Hochberg 1995](<https://doi.org/10.1111/j.2517-6161.1995.tb02031.x> "Controlling the False Discovery Rate: A Practical and Powerful Approach to Multiple Testing; JRSS B").
 - **Ensemble selection** - Aggregates feature preferences across perturbed datasets or selectors. Aggregation alone supplies no generic FDR guarantee. [Saeys et al. 2008](<https://biblio.ugent.be/publication/535025> "Robust Feature Selection Using Ensemble Feature Selection Techniques; ECML PKDD"), [Shen et al. 2019](<https://arxiv.org/abs/2005.05003> "A Novel Weighted Combination Method for Feature Selection using Fuzzy Sets; FUZZ-IEEE").
 - **Stability selection** - Thresholds selection frequencies across subsamples. Its original bound controls the expected number of false selections under exchangeability and other assumptions. [Meinshausen and Buehlmann 2010](<https://arxiv.org/abs/0809.2932> "Stability Selection; JRSS B").
     - **Complementary-pairs stability selection** - Pairs disjoint half-samples and bounds selection of variables with low selection probabilities, without the original exchangeability requirement. [Shah and Samworth 2012](<https://arxiv.org/abs/1105.5578> "Variable selection with error control: Another look at Stability Selection; JRSS B").
@@ -104,6 +105,8 @@
 - **Model-X knockoffs** - Permits arbitrary response models; FDR control requires exchangeability and knockoffs independent of the response conditional on the inputs. [Candes et al. 2018](<https://arxiv.org/abs/1610.02351> "Panning for Gold: Model-X Knockoffs for High-dimensional Controlled Variable Selection; JRSS B"); [docs](<https://web.stanford.edu/group/candes/knockoffs/>).
     - **Deep knockoffs** - Learns approximate model-X knockoff generators by encouraging pairwise exchangeability. Generator diagnostics matter: approximate sampling alone does not establish exact false-discovery control. [Romano et al. 2019](<https://arxiv.org/abs/1811.06687> "Deep Knockoffs; JASA").
     - **Knockoff robustness** - Flexibility in the response model relies on modeling the input distribution. Errors in estimated feature conditionals can inflate FDR; robustness bounds quantify this dependence. [Barber et al. 2020](<https://arxiv.org/abs/1801.03896> "Robust inference with knockoffs; The Annals of Statistics").
+
+For selection of test cases under covariate shift, see [weighted conformal selection](https://mlpapers.org/evaluation/#prediction-set-coverage-and-risk-control).
 
 ## Instancewise selection
 
